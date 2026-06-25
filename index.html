@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>برای عشق من ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:tahoma;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+background:linear-gradient(-45deg,#ff4d6d,#ff758f,#ff8fa3,#ffc2d1);
+background-size:400% 400%;
+animation:bgMove 12s ease infinite;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.container{
+text-align:center;
+color:white;
+backdrop-filter:blur(12px);
+background:rgba(255,255,255,.12);
+padding:40px;
+border-radius:25px;
+box-shadow:0 0 30px rgba(0,0,0,.2);
+animation:fadeIn 2s ease;
+z-index:2;
+}
+
+h1{
+font-size:2.5rem;
+margin-bottom:15px;
+animation:pulse 2s infinite;
+}
+
+.message{
+font-size:1.2rem;
+margin-bottom:30px;
+}
+
+.counter{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:15px;
+}
+
+.box{
+background:rgba(255,255,255,.15);
+padding:15px;
+border-radius:15px;
+}
+
+.number{
+font-size:2rem;
+font-weight:bold;
+}
+
+.label{
+font-size:.9rem;
+}
+
+@keyframes pulse{
+0%,100%{transform:scale(1);}
+50%{transform:scale(1.08);}
+}
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.heart{
+position:absolute;
+bottom:-50px;
+font-size:25px;
+animation:floatUp linear infinite;
+opacity:.8;
+}
+
+@keyframes floatUp{
+0%{
+transform:translateY(0) rotate(0deg);
+opacity:0;
+}
+20%{
+opacity:1;
+}
+100%{
+transform:translateY(-110vh) rotate(360deg);
+opacity:0;
+}
+}
+
+.signature{
+margin-top:30px;
+font-size:1.1rem;
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>❤️ عشق من ❤️</h1>
+
+<div class="message">
+از روزی که وارد زندگی من شدی...
+</div>
+
+<div class="counter">
+
+<div class="box">
+<div id="days" class="number">0</div>
+<div class="label">روز</div>
+</div>
+
+<div class="box">
+<div id="hours" class="number">0</div>
+<div class="label">ساعت</div>
+</div>
+
+<div class="box">
+<div id="minutes" class="number">0</div>
+<div class="label">دقیقه</div>
+</div>
+
+<div class="box">
+<div id="seconds" class="number">0</div>
+<div class="label">ثانیه</div>
+</div>
+
+</div>
+
+<div class="signature">
+دوستت دارم بیشتر از دیروز نفسم ❤️
+</div>
+
+</div>
+
+<script>
+
+// تاریخ آشنایی رو اینجا وارد کن
+const startDate = new Date("2022-07-31 00:00:00");
+
+function updateCounter(){
+
+const now = new Date();
+const diff = now - startDate;
+
+const days = Math.floor(diff / (1000*60*60*24));
+
+const hours =
+Math.floor(diff/(1000*60*60)) % 24;
+
+const minutes =
+Math.floor(diff/(1000*60)) % 60;
+
+const seconds =
+Math.floor(diff/1000) % 60;
+
+document.getElementById("days").innerText = days;
+document.getElementById("hours").innerText = hours;
+document.getElementById("minutes").innerText = minutes;
+document.getElementById("seconds").innerText = seconds;
+}
+
+setInterval(updateCounter,1000);
+updateCounter();
+
+function createHeart(){
+
+const heart = document.createElement("div");
+
+heart.classList.add("heart");
+
+heart.innerHTML = "❤️";
+
+heart.style.left = Math.random()*100+"vw";
+
+heart.style.animationDuration =
+(4 + Math.random()*6)+"s";
+
+heart.style.fontSize =
+(15 + Math.random()*25)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},10000);
+}
+
+setInterval(createHeart,300);
+
+</script>
+
+</body>
+</html>
